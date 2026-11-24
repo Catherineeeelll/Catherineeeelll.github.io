@@ -68,7 +68,7 @@ html[lang="zh"] .bio p {
 .topbar-right {
   display: flex; align-items: center; gap: 1.6rem;
 }
-.topbar-nav { display: flex; gap: 1.6rem; align-items: center; }
+.topbar-nav { display: flex; gap: 1rem; align-items: center; }
 .topbar-nav a {
   font-size: 0.82rem;
   font-weight: 500;
@@ -210,7 +210,7 @@ html[lang="zh"] .bio p {
 }
 
 /* ── Sections ── */
-.section { margin-bottom: 2.8rem; }
+.section { margin-bottom: 2.8rem; scroll-margin-top: 5rem; }
 .section-heading {
   font-family: var(--serif);
   font-size: 1.35rem;
@@ -340,6 +340,7 @@ html[lang="zh"] .bio p {
 .pub-status.review { background: #FFF8E1; color: #B8860B; }
 .pub-status.ongoing { background: #E8F5E9; color: #2E7D32; }
 .pub-status.published { background: #E8F0FE; color: var(--link); }
+.pub-status.ccf { background: #F1E8FA; color: #6B3FA0; }
 
 /* ── Education ── */
 .edu-list { list-style: none; }
@@ -514,11 +515,11 @@ html[lang="zh"] .bio p {
 }
 
 /* ── Responsive ── */
-@media (max-width: 720px) {
-  html { font-size: 16px; }
+@media (max-width: 900px) {
   .nav-toggle { display: block; }
   .topbar-nav {
-    position: fixed; top: 0; right: -280px;
+    position: fixed; top: 0; right: 0;
+    visibility: hidden; opacity: 0;
     width: 280px; height: 100vh;
     background: var(--bg);
     flex-direction: column;
@@ -527,11 +528,14 @@ html[lang="zh"] .bio p {
     padding: 2rem;
     border-left: 1px solid var(--border);
     box-shadow: -4px 0 20px rgba(0,0,0,0.06);
-    transition: right 0.35s ease;
+    transition: opacity 0.2s ease, visibility 0.2s;
     z-index: 200;
   }
-  .topbar-nav.open { right: 0; }
+  .topbar-nav.open { visibility: visible; opacity: 1; }
   .topbar-right { gap: 1rem; }
+}
+@media (max-width: 720px) {
+  html { font-size: 16px; }
   .profile {
     grid-template-columns: 1fr;
     text-align: center;
@@ -559,9 +563,11 @@ html[lang="zh"] .bio p {
     <a href="#" class="topbar-name">Catherine Lyu</a>
     <div class="topbar-right">
       <nav class="topbar-nav">
-        <a href="#bio" data-en="Bio" data-zh="简介">About</a>
+        <a href="#bio" data-en="Bio" data-zh="简介">Bio</a>
         <a href="#publications" data-en="Publications" data-zh="发表论文">Publications</a>
+        <a href="#research" data-en="Research" data-zh="科研工作">Research</a>
         <a href="#experience" data-en="Experience" data-zh="科研经历">Experience</a>
+        <a href="#internships" data-en="Internships" data-zh="实习经历">Internships</a>
         <a href="#awards" data-en="Awards" data-zh="获奖">Awards</a>
         <a href="#skills" data-en="Skills" data-zh="技能">Skills</a>
         <a href="#misc" data-en="Misc" data-zh="其他">Misc</a>
@@ -624,9 +630,9 @@ html[lang="zh"] .bio p {
          data-zh="对于计算机视觉和医学人工智能的交叉领域我很感兴趣。尤其致力于开发能够以临床意义的方式更好地理解医学图像，并将视觉推理与诊断工作流程相结合的视觉语言模型。">
         My research interests lie at the intersection of <strong>computer vision</strong> and <strong>medical artificial intelligence</strong>. I am particularly interested in developing vision-language models that can better understand medical images in clinically meaningful ways and integrate visual reasoning with diagnostic workflows.
       </p>
-      <p data-en="At present, I am working on anatomy-aware hierarchical reasoning approaches for automated radiology report generation. Previously, I have explored skeleton-guided visual understanding combined with retrieval-augmented generation for healthcare scenarios, as well as hybrid metaheuristic methods for combinatorial optimization problems."
-         data-zh="目前，我正在研究解剖感知的层次推理方法，用于自动化放射学报告生成。此前，我探索了基于骨架引导的视觉理解与检索增强生成在医疗场景中的应用，以及用于组合优化问题的混合启发式算法。">
-        At present, I am working on anatomy-aware hierarchical reasoning approaches for automated radiology report generation. Previously, I have explored skeleton-guided visual understanding combined with retrieval-augmented generation for healthcare scenarios, as well as hybrid metaheuristic methods for combinatorial optimization problems.
+      <p data-en="At present, I am working on improving the reliability and clinical quality of automatically generated radiology reports. Previously, I have explored skeleton-guided visual understanding combined with retrieval-augmented generation for healthcare scenarios, as well as hybrid metaheuristic methods for combinatorial optimization problems."
+         data-zh="目前，我致力于提升自动生成放射学报告的可靠性与临床质量。此前，我探索了基于骨架引导的视觉理解与检索增强生成在医疗场景中的应用，以及用于组合优化问题的混合启发式算法。">
+        At present, I am working on improving the reliability and clinical quality of automatically generated radiology reports. Previously, I have explored skeleton-guided visual understanding combined with retrieval-augmented generation for healthcare scenarios, as well as hybrid metaheuristic methods for combinatorial optimization problems.
       </p>
       <p data-en="I am actively looking for research opportunities (RA/ intern / master-leading to PhD) in computer vision, medical multimodal learning, and vision-language models, with the goal of applying for Master/PhD programs starting in Fall 2027. Feel free to reach out if our interests align — I'm always happy to chat about potential collaborations."
          data-zh="我也在积极寻找计算机视觉、医学多模态学习和视觉语言模型领域的研究机会（研究助理/实习生/硕士进阶博士），目标是申请2027年秋季入学的硕士/博士项目。如果我们的研究兴趣相符，欢迎随时联系我——我非常乐意探讨潜在的合作机会。">
@@ -641,11 +647,15 @@ html[lang="zh"] .bio p {
     <ul class="news-list">
       <li class="news-item">
         <span class="news-date">2026</span>
-        <span class="news-text" data-en="<span class='badge badge-new'>New</span> Our paper on anatomy-aware radiology report generation is <strong>in preparation</strong>." data-zh="<span class='badge badge-new'>新</span> 关于解剖感知放射学报告生成的论文<strong>准备中</strong>。"><span class="badge badge-new">New</span> Our paper on anatomy-aware radiology report generation is <strong>in preparation</strong>.</span>
+        <span class="news-text" data-en="<span class='badge badge-new'>New</span> Two first-author manuscripts on reliable radiology report generation are <strong>under review at AAAI 2027</strong>." data-zh="<span class='badge badge-new'>新</span> 两篇关于可靠放射学报告生成的第一作者论文正在 <strong>AAAI 2027 审稿中</strong>。"><span class="badge badge-new">New</span> Two first-author manuscripts on reliable radiology report generation are <strong>under review at AAAI 2027</strong>.</span>
       </li>
       <li class="news-item">
         <span class="news-date">2026</span>
-        <span class="news-text" data-en="<span class='badge badge-new'>New</span> Paper on skeleton-guided hand hygiene assessment submitted to <strong>ICMR 2026</strong> (under review)." data-zh="<span class='badge badge-new'>新</span> 骨骼引导手卫生评估论文已投稿 <strong>ICMR 2026</strong>（审稿中）。"><span class="badge badge-new">New</span> Paper on skeleton-guided hand hygiene assessment submitted to <strong>ICMR 2026</strong> (under review).</span>
+        <span class="news-text" data-en="<span class='badge badge-pub'>Published</span> <a href='https://dl.acm.org/doi/10.1145/3799682.3841110' target='_blank' rel='noopener noreferrer'>HH-Track</a> is published in <strong>CIKM 2026</strong>, with acceptance for an <strong>oral presentation</strong>." data-zh="<span class='badge badge-pub'>已发表</span> <a href='https://dl.acm.org/doi/10.1145/3799682.3841110' target='_blank' rel='noopener noreferrer'>HH-Track</a> 已发表于 <strong>CIKM 2026</strong>，并获<strong>口头报告</strong>录用。"><span class="badge badge-pub">Published</span> <a href="https://dl.acm.org/doi/10.1145/3799682.3841110" target="_blank" rel="noopener noreferrer">HH-Track</a> is published in <strong>CIKM 2026</strong>, with acceptance for an <strong>oral presentation</strong>.</span>
+      </li>
+      <li class="news-item">
+        <span class="news-date">2026.10</span>
+        <span class="news-text" data-en="Awarded the <strong>National Scholarship</strong>, 2025&ndash;2026 and the <strong>First Class Scholarship of City University of Macau</strong> for 2025&ndash;2026." data-zh="获<strong>本科生国家奖学金</strong>及<strong>澳门城市大学 2025&ndash;2026 学年一等奖学金</strong>。">Awarded the <strong>National Scholarship</strong>, 2025&ndash;2026 and the <strong>First Class Scholarship of City University of Macau</strong> for 2025&ndash;2026.</span>
       </li>
     </ul>
   </div>
@@ -654,49 +664,73 @@ html[lang="zh"] .bio p {
   <div class="section fade-in" id="publications">
     <h2 class="section-heading" data-en="Publications" data-zh="发表论文">Publications</h2>
     <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:1rem; font-style:italic;"
-       data-en="(* equal contribution &middot; <span style='text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px;'>underline</span> = myself)"
-       data-zh="(* 共同贡献 &middot; <span style='text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px;'>下划线</span> = 本人)">
-      (* equal contribution &middot; <span style="text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px;">underline</span> = myself)
+       data-en="(* co-first authors &middot; <span style='text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px;'>underline</span> = myself)"
+       data-zh="(* 共同第一作者 &middot; <span style='text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px;'>下划线</span> = 本人)">
+      (* co-first authors &middot; <span style="text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px;">underline</span> = myself)
     </p>
     <ol class="pub-list">
       <li class="pub-item">
         <div class="pub-title">
-          DyG-R: Dynamic Anatomy-Guided Graph Reasoning with Structure-Aware Retrieval for Faithful Radiology Report Generation
-          <span class="pub-status ongoing" data-en="In Prep" data-zh="准备中">In Prep</span>
-        </div>
-        <div class="pub-authors">
-          <span class="me">Weiyi Lyu</span>, et al.
-        </div>
-        <div class="pub-venue" data-en="Thesis in Preparation, 2026" data-zh="论文准备中，2026">Thesis in Preparation, 2026</div>
-      </li>
-      <li class="pub-item">
-        <div class="pub-title">
-          Anonymous
-          <span class="pub-status review" data-en="Under Review" data-zh="审稿中">Under Review</span>
+          HH-Track: Skeleton-Guided Visual Understanding with Prototype-Anchored RAG for Hand Hygiene Assessment
+          <span class="pub-status published" data-en="Published" data-zh="已发表">Published</span>
+          <span class="pub-status ccf">CCF-B</span>
         </div>
         <div class="pub-authors">
           Dongxiao Li, Ruinan Chen, <span class="me">Weiyi Lyu</span>, et al.
         </div>
         <div class="pub-venue">
-          <strong>ICMR 2026</strong> &mdash; ACM International Conference on Multimedia Retrieval
+          Proceedings of the 35th ACM International Conference on Information and Knowledge Management (<strong>CIKM 2026</strong>), 2026, pp. 2606&ndash;2617.
+        </div>
+        <div class="pub-links">
+          <a class="pub-link" href="https://dl.acm.org/doi/10.1145/3799682.3841110" target="_blank" rel="noopener noreferrer">ACM DOI</a>
         </div>
       </li>
       <li class="pub-item">
         <div class="pub-title">
           A Method for FlowShop Scheduling Problem by Using Hybrid Ant Algorithm
           <span class="pub-status published" data-en="Published" data-zh="已发表">Published</span>
+          <span class="pub-status ccf">EI</span>
         </div>
         <div class="pub-authors">
-          Haijun Liu*, <span class="me">Weiyi Lv</span>*, et al.
+          Haijun Liu*, <span class="me">Weiyi Lv</span>*, and Chenyan Wang.
         </div>
         <div class="pub-venue">
-          <strong>EAI DIONE 2024</strong> &mdash; 5th EAI Intl. Conference on Data and Information in Online Environments
+          Data Information in Online Environments (<strong>EAI DIONE 2024</strong>), Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, vol. 569, Springer, 2026, pp. 145&ndash;165.
         </div>
         <div class="pub-links">
-          <a class="pub-link" href="#">PDF</a>
+          <a class="pub-link" href="https://link.springer.com/chapter/10.1007/978-3-031-97352-9_10" target="_blank" rel="noopener noreferrer">Springer DOI</a>
         </div>
       </li>
     </ol>
+  </div>
+
+  <!-- Research Work -->
+  <div class="section fade-in" id="research">
+    <h2 class="section-heading" data-en="Research Work" data-zh="科研工作">Research Work</h2>
+    <ul class="exp-list">
+      <li class="exp-item">
+        <div class="exp-top">
+          <span class="exp-title" data-en="Geometric Clinical Planning for Radiology Report Generation" data-zh="面向放射学报告生成的几何临床规划">Geometric Clinical Planning for Radiology Report Generation</span>
+          <span class="exp-period" data-en="Apr 2026&ndash;Present" data-zh="2026年4月&ndash;至今">Apr 2026&ndash;Present</span>
+        </div>
+        <div style="margin-top:0.2rem;">
+          <span class="exp-role-tag" data-en="First Author" data-zh="第一作者">First Author</span>
+          <span class="pub-status review" data-en="AAAI 2027 · Under Review" data-zh="AAAI 2027 · 审稿中">AAAI 2027 · Under Review</span>
+        </div>
+        <p class="exp-desc" data-en="Developing approaches to reduce omitted findings and contradictory statements in automatically generated radiology reports. I lead the research from problem formulation and model development to experimental analysis, with a focus on clinical consistency and reliability." data-zh="探索减少自动生成放射学报告中临床发现遗漏与矛盾陈述的方法。主导从研究问题定义、模型开发到实验分析的全过程，着重提升报告的临床一致性与可靠性。">Developing approaches to reduce omitted findings and contradictory statements in automatically generated radiology reports. I lead the research from problem formulation and model development to experimental analysis, with a focus on clinical consistency and reliability.</p>
+      </li>
+      <li class="exp-item">
+        <div class="exp-top">
+          <span class="exp-title" data-en="Reliable Radiology Report Generation with Anatomy-Pathology-Aware Dynamic Reasoning and Representation Calibration" data-zh="基于解剖与病理感知动态推理及表征校准的可靠放射学报告生成">Reliable Radiology Report Generation with Anatomy-Pathology-Aware Dynamic Reasoning and Representation Calibration</span>
+          <span class="exp-period" data-en="Sep 2024&ndash;Present" data-zh="2024年9月&ndash;至今">Sep 2024&ndash;Present</span>
+        </div>
+        <div style="margin-top:0.2rem;">
+          <span class="exp-role-tag" data-en="First Author" data-zh="第一作者">First Author</span>
+          <span class="pub-status review" data-en="AAAI 2027 · Under Review" data-zh="AAAI 2027 · 审稿中">AAAI 2027 · Under Review</span>
+        </div>
+        <p class="exp-desc" data-en="I investigate why generated radiology reports can overlook less common findings and how their clinical content can be better organized. My work includes model training and optimization, comparative evaluation, and assessing generalization across datasets." data-zh="关注自动生成的放射学报告为何容易忽略较少见的临床发现，以及如何改善临床内容的组织与呈现。承担模型训练与优化、对比评估及跨数据集泛化分析工作。">I investigate why generated radiology reports can overlook less common findings and how their clinical content can be better organized. My work includes model training and optimization, comparative evaluation, and assessing generalization across datasets.</p>
+      </li>
+    </ul>
   </div>
 
   <!-- Research Experience -->
@@ -730,6 +764,39 @@ html[lang="zh"] .bio p {
     </ul>
   </div>
 
+  <!-- Internship Experience -->
+  <div class="section fade-in" id="internships">
+    <h2 class="section-heading" data-en="Internship Experience" data-zh="实习经历">Internship Experience</h2>
+    <ul class="exp-list">
+      <li class="exp-item">
+        <div class="exp-top">
+          <span class="exp-title">Shenzhen Venkover Technology Co., Ltd.</span>
+          <span class="exp-period" data-en="May 2026&ndash;Aug 2026" data-zh="2026年5月&ndash;2026年8月">May 2026&ndash;Aug 2026</span>
+        </div>
+        <div style="margin-top:0.2rem;">
+          <span class="exp-role-tag" data-en="AI Software Engineering Intern" data-zh="AI 软件工程实习生">AI Software Engineering Intern</span>
+        </div>
+        <p class="exp-desc" data-en="Assisted in developing an internal knowledge assistant using LLMs and RAG, including document preprocessing, semantic retrieval, and integrating retrieved information into generated answers." data-zh="协助开发基于大语言模型与检索增强生成（RAG）的内部知识助手，参与文档预处理、语义检索及检索信息与生成回答的整合。">Assisted in developing an internal knowledge assistant using LLMs and RAG, including document preprocessing, semantic retrieval, and integrating retrieved information into generated answers.</p>
+        <p class="exp-desc" data-en="Helped test the retrieval and answer generation process, analyze errors, and adjust document chunking and retrieval settings to improve answer quality." data-zh="协助测试检索与回答生成流程、分析错误，并调整文档分块和检索设置，以提升回答质量。">Helped test the retrieval and answer generation process, analyze errors, and adjust document chunking and retrieval settings to improve answer quality.</p>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Scholarships -->
+  <div class="section fade-in" id="scholarships">
+    <h2 class="section-heading" data-en="Scholarships" data-zh="奖学金">Scholarships</h2>
+    <ul class="award-list">
+      <li class="award-item">
+        <span class="award-year">2026</span>
+        <span class="award-text" data-en="<strong>National Scholarship</strong>, 2025&ndash;2026 <span class='award-level level-gold'>National</span>" data-zh="<strong>国家奖学金</strong> <span class='award-level level-gold'>国家级</span>"><strong>National Scholarship</strong>, 2025&ndash;2026 <span class="award-level level-gold">National</span></span>
+      </li>
+      <li class="award-item">
+        <span class="award-year">2026</span>
+        <span class="award-text" data-en="<strong>First Class Scholarship</strong>, City University of Macau, 2025&ndash;2026 <span class='award-level level-gold'>University</span>" data-zh="澳门城市大学 2025&ndash;2026 学年<strong>一等奖学金</strong> <span class='award-level level-gold'>校级</span>"><strong>First Class Scholarship</strong>, City University of Macau, 2025&ndash;2026 <span class="award-level level-gold">University</span></span>
+      </li>
+    </ul>
+  </div>
+
   <!-- Awards -->
   <div class="section fade-in" id="awards">
     <h2 class="section-heading" data-en="Selected Awards" data-zh="所获荣誉（节选）">Selected Awards</h2>
@@ -744,11 +811,19 @@ html[lang="zh"] .bio p {
       </li>
       <li class="award-item">
         <span class="award-year">2025</span>
-        <span class="award-text" data-en="<strong>Grand Prize</strong> (Grand Final), 10th GBA IT Application System Development Competition <span class='award-level level-gold'>Grand</span>" data-zh="第10届粤港澳大湾区IT应用系统开发大赛（总决赛）<strong>特等奖</strong> <span class='award-level level-gold'>特等</span>"><strong>Grand Prize</strong> (Grand Final), 10th GBA IT Application System Development Competition <span class="award-level level-gold">Grand</span></span>
+        <span class="award-text" data-en="<strong>Silver Award</strong>, Greater Bay IT Application System Development Competition <span class='award-level level-silver'>Regional</span>" data-zh="大湾区 IT 应用系统开发大赛<strong>银奖</strong> <span class='award-level level-silver'>区域级</span>"><strong>Silver Award</strong>, Greater Bay IT Application System Development Competition <span class="award-level level-silver">Regional</span></span>
       </li>
       <li class="award-item">
         <span class="award-year">2025</span>
-        <span class="award-text" data-en="<strong>National Bronze</strong>, &ldquo;Challenge Cup&rdquo; Undergraduate Academic Science &amp; Technology Contest <span class='award-level level-bronze'>Bronze</span>" data-zh="“挑战杯”大学生课外学术科技作品竞赛<strong>全国铜奖</strong> <span class='award-level level-bronze'>铜奖</span>"><strong>National Bronze</strong>, &ldquo;Challenge Cup&rdquo; Undergraduate Academic Science &amp; Technology Contest <span class="award-level level-bronze">Bronze</span></span>
+        <span class="award-text" data-en="<strong>National Third Prize</strong>, &ldquo;Challenge Cup&rdquo; Undergraduate Academic Science &amp; Technology Contest <span class='award-level level-bronze'>3rd</span>" data-zh="“挑战杯”大学生课外学术科技作品竞赛<strong>全国三等奖</strong> <span class='award-level level-bronze'>三等</span>"><strong>National Third Prize</strong>, &ldquo;Challenge Cup&rdquo; Undergraduate Academic Science &amp; Technology Contest <span class="award-level level-bronze">3rd</span></span>
+      </li>
+      <li class="award-item">
+        <span class="award-year">2025</span>
+        <span class="award-text" data-en="<strong>Excellent Student Cadre</strong>, 2024&ndash;2025 <span class='award-level level-gold'>University</span>" data-zh="2024&ndash;2025 学年<strong>优秀学生干部</strong> <span class='award-level level-gold'>校级</span>"><strong>Excellent Student Cadre</strong>, 2024&ndash;2025 <span class="award-level level-gold">University</span></span>
+      </li>
+      <li class="award-item">
+        <span class="award-year">2025</span>
+        <span class="award-text" data-en="<strong>Provincial Third Prize</strong>, Chinese Collegiate Computing Design Competition <span class='award-level level-bronze'>3rd</span>" data-zh="中国大学生计算机设计大赛<strong>省级三等奖</strong> <span class='award-level level-bronze'>三等</span>"><strong>Provincial Third Prize</strong>, Chinese Collegiate Computing Design Competition <span class="award-level level-bronze">3rd</span></span>
       </li>
       <li class="award-item">
         <span class="award-year">2024</span>
@@ -757,6 +832,14 @@ html[lang="zh"] .bio p {
       <li class="award-item">
         <span class="award-year">2024</span>
         <span class="award-text" data-en="<strong>Provincial Second Prize</strong>, &ldquo;National Talent Cup&rdquo; Foreign Language Proficiency Competition <span class='award-level level-silver'>2nd</span>" data-zh="“外研社·国才杯”全国大学生外语能力竞赛<strong>省级二等奖</strong> <span class='award-level level-silver'>二等</span>"><strong>Provincial Second Prize</strong>, &ldquo;National Talent Cup&rdquo; Foreign Language Proficiency Competition <span class="award-level level-silver">2nd</span></span>
+      </li>
+      <li class="award-item">
+        <span class="award-year">2024</span>
+        <span class="award-text" data-en="<strong>Provincial Third Prize</strong>, Chinese Collegiate Computing Design Competition <span class='award-level level-bronze'>3rd</span>" data-zh="中国大学生计算机设计大赛<strong>省级三等奖</strong> <span class='award-level level-bronze'>三等</span>"><strong>Provincial Third Prize</strong>, Chinese Collegiate Computing Design Competition <span class="award-level level-bronze">3rd</span></span>
+      </li>
+      <li class="award-item">
+        <span class="award-year">2024</span>
+        <span class="award-text" data-en="<strong>Third Prize</strong>, iCan Cup Digital Economy Decision-Making Innovation Challenge <span class='award-level level-bronze'>Regional</span>" data-zh="iCan 杯数字经济决策创新挑战赛<strong>三等奖</strong> <span class='award-level level-bronze'>区域级</span>"><strong>Third Prize</strong>, iCan Cup Digital Economy Decision-Making Innovation Challenge <span class="award-level level-bronze">Regional</span></span>
       </li>
       <li class="award-item">
         <span class="award-year">2023</span>
@@ -790,14 +873,34 @@ html[lang="zh"] .bio p {
           <span class="s-tag">Git</span>
           <span class="s-tag">Linux</span>
           <span class="s-tag">LaTeX</span>
+          <span class="s-tag">draw.io</span>
           <span class="s-tag">Microsoft Office</span>
+        </span>
+      </div>
+      <div class="skills-row">
+        <span class="skills-label" data-en="Deep Learning" data-zh="深度学习模型">Deep Learning</span>
+        <span class="skills-value">
+          <span class="s-tag">CNNs (ResNet)</span>
+          <span class="s-tag">Transformers (BERT, ViT)</span>
+          <span class="s-tag">GNNs</span>
+          <span class="s-tag">MLLMs</span>
+        </span>
+      </div>
+      <div class="skills-row">
+        <span class="skills-label" data-en="Research Techniques" data-zh="研究方法">Research Techniques</span>
+        <span class="skills-value">
+          <span class="s-tag" data-en="Multimodal Representation Learning" data-zh="多模态表征学习">Multimodal Representation Learning</span>
+          <span class="s-tag" data-en="Graph-based Reasoning" data-zh="图推理">Graph-based Reasoning</span>
+          <span class="s-tag">RAG</span>
+          <span class="s-tag" data-en="Prototype Learning" data-zh="原型学习">Prototype Learning</span>
+          <span class="s-tag" data-en="Hyperbolic Representation Learning" data-zh="双曲表征学习">Hyperbolic Representation Learning</span>
         </span>
       </div>
       <div class="skills-row">
         <span class="skills-label" data-en="Languages" data-zh="语言能力">Languages</span>
         <span class="skills-value">
           <span class="s-tag" data-en="Mandarin (Native)" data-zh="中文（母语）">Mandarin (Native)</span>
-          <span class="s-tag" data-en="English (CET-6)" data-zh="英语（CET-6）">English (CET-6)</span>
+          <span class="s-tag" data-en="English (IELTS 6.5, Sep 2026)" data-zh="英语（雅思 6.5，2026年9月）">English (IELTS 6.5, Sep 2026)</span>
         </span>
       </div>
     </div>
@@ -818,7 +921,7 @@ html[lang="zh"] .bio p {
 </main>
 
 <footer class="page-footer">
-  <span data-en="&copy; 2026 Catherine Lyu. Last updated: March 2026." data-zh="&copy; 2026 Catherine Lyu（吕维懿）。最后更新：2026年3月。">&copy; 2026 Catherine Lyu. Last updated: March 2026.</span>
+  <span data-en="&copy; 2026 Catherine Lyu. Last updated: November 2026." data-zh="&copy; 2026 Catherine Lyu（吕维懿）。最后更新：2026年11月。">&copy; 2026 Catherine Lyu. Last updated: November 2026.</span>
   <span>Built for <a href="https://pages.github.com/" target="_blank">GitHub Pages</a></span>
 </footer>
 
