@@ -337,8 +337,9 @@ html[lang="zh"] .bio p {
   margin-left: 0.4rem;
   vertical-align: middle;
 }
-.pub-status.review { background: #FFF8E1; color: #B8860B; }
+.pub-status.review, .pub-status.preparation { background: #FFF8E1; color: #B8860B; }
 .pub-status.ongoing { background: #E8F5E9; color: #2E7D32; }
+.pub-status.accepted { background: #E8F5E9; color: #2E7D32; }
 .pub-status.published { background: #E8F0FE; color: var(--link); }
 .pub-status.ccf { background: #F1E8FA; color: #6B3FA0; }
 
@@ -410,6 +411,13 @@ html[lang="zh"] .bio p {
   margin-top: 0.3rem;
   line-height: 1.65;
 }
+#research .exp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 1rem;
+}
+#research .exp-title { min-width: 0; overflow-wrap: anywhere; }
+#research .exp-period { white-space: nowrap; }
 
 /* ── Awards ── */
 .award-list { list-style: none; }
@@ -646,11 +654,11 @@ html[lang="zh"] .bio p {
     <h2 class="section-heading" data-en="News" data-zh="最新动态">News</h2>
     <ul class="news-list">
       <li class="news-item">
-        <span class="news-date">2026</span>
-        <span class="news-text" data-en="<span class='badge badge-new'>New</span> Two first-author manuscripts on reliable radiology report generation are <strong>under review at AAAI 2027</strong>." data-zh="<span class='badge badge-new'>新</span> 两篇关于可靠放射学报告生成的第一作者论文正在 <strong>AAAI 2027 审稿中</strong>。"><span class="badge badge-new">New</span> Two first-author manuscripts on reliable radiology report generation are <strong>under review at AAAI 2027</strong>.</span>
+        <span class="news-date">2026.12</span>
+        <span class="news-text" data-en="<span class='badge badge-new'>New</span> My first-author paper <strong>GeoPlan</strong> on radiology report generation has been <strong>accepted to AAAI 2027</strong>." data-zh="<span class='badge badge-new'>新</span> 我的放射学报告生成第一作者论文 <strong>GeoPlan</strong> 已被 <strong>AAAI 2027 接收</strong>。"><span class="badge badge-new">New</span> My first-author paper <strong>GeoPlan</strong> on radiology report generation has been <strong>accepted to AAAI 2027</strong>.</span>
       </li>
       <li class="news-item">
-        <span class="news-date">2026</span>
+        <span class="news-date">2026.11</span>
         <span class="news-text" data-en="<span class='badge badge-pub'>Published</span> <a href='https://dl.acm.org/doi/10.1145/3799682.3841110' target='_blank' rel='noopener noreferrer'>HH-Track</a> is published in <strong>CIKM 2026</strong>, with acceptance for an <strong>oral presentation</strong>." data-zh="<span class='badge badge-pub'>已发表</span> <a href='https://dl.acm.org/doi/10.1145/3799682.3841110' target='_blank' rel='noopener noreferrer'>HH-Track</a> 已发表于 <strong>CIKM 2026</strong>，并获<strong>口头报告</strong>录用。"><span class="badge badge-pub">Published</span> <a href="https://dl.acm.org/doi/10.1145/3799682.3841110" target="_blank" rel="noopener noreferrer">HH-Track</a> is published in <strong>CIKM 2026</strong>, with acceptance for an <strong>oral presentation</strong>.</span>
       </li>
       <li class="news-item">
@@ -715,7 +723,7 @@ html[lang="zh"] .bio p {
         </div>
         <div style="margin-top:0.2rem;">
           <span class="exp-role-tag" data-en="First Author" data-zh="第一作者">First Author</span>
-          <span class="pub-status review" data-en="AAAI 2027 · Under Review" data-zh="AAAI 2027 · 审稿中">AAAI 2027 · Under Review</span>
+          <span class="pub-status accepted" data-en="AAAI 2027 · Accepted" data-zh="AAAI 2027 · 已接收">AAAI 2027 · Accepted</span>
         </div>
         <p class="exp-desc" data-en="Developing approaches to reduce omitted findings and contradictory statements in automatically generated radiology reports. I lead the research from problem formulation and model development to experimental analysis, with a focus on clinical consistency and reliability." data-zh="探索减少自动生成放射学报告中临床发现遗漏与矛盾陈述的方法。主导从研究问题定义、模型开发到实验分析的全过程，着重提升报告的临床一致性与可靠性。">Developing approaches to reduce omitted findings and contradictory statements in automatically generated radiology reports. I lead the research from problem formulation and model development to experimental analysis, with a focus on clinical consistency and reliability.</p>
       </li>
@@ -726,9 +734,31 @@ html[lang="zh"] .bio p {
         </div>
         <div style="margin-top:0.2rem;">
           <span class="exp-role-tag" data-en="First Author" data-zh="第一作者">First Author</span>
-          <span class="pub-status review" data-en="AAAI 2027 · Under Review" data-zh="AAAI 2027 · 审稿中">AAAI 2027 · Under Review</span>
+          <span class="pub-status preparation" data-en="JBHI · In Preparation" data-zh="JBHI · 准备投稿">JBHI · In Preparation</span>
         </div>
         <p class="exp-desc" data-en="I investigate why generated radiology reports can overlook less common findings and how their clinical content can be better organized. My work includes model training and optimization, comparative evaluation, and assessing generalization across datasets." data-zh="关注自动生成的放射学报告为何容易忽略较少见的临床发现，以及如何改善临床内容的组织与呈现。承担模型训练与优化、对比评估及跨数据集泛化分析工作。">I investigate why generated radiology reports can overlook less common findings and how their clinical content can be better organized. My work includes model training and optimization, comparative evaluation, and assessing generalization across datasets.</p>
+      </li>
+      <li class="exp-item">
+        <div class="exp-top">
+          <span class="exp-title" data-en="HH-Track: Skeleton-Guided Visual Understanding with Prototype-Anchored RAG for Hand Hygiene Assessment" data-zh="HH-Track：基于骨架引导视觉理解与原型锚定 RAG 的手卫生评估">HH-Track: Skeleton-Guided Visual Understanding with Prototype-Anchored RAG for Hand Hygiene Assessment</span>
+          <span class="exp-period" data-en="Jun 2025&ndash;Aug 2026" data-zh="2025年6月&ndash;2026年8月">Jun 2025&ndash;Aug 2026</span>
+        </div>
+        <div style="margin-top:0.2rem;">
+          <span class="exp-role-tag" data-en="Third Author" data-zh="第三作者">Third Author</span>
+          <span class="pub-status published" data-en="CIKM 2026 · Oral Presentation" data-zh="CIKM 2026 · 口头报告">CIKM 2026 · Oral Presentation</span>
+        </div>
+        <p class="exp-desc" data-en="HH-Track evaluates hand hygiene steps, action sequences, durations, and repetition counts against WHO guidelines. I selected comparison baselines, designed ablation analyses, and visualized the system framework, experimental results, and qualitative cases." data-zh="HH-Track 依据 WHO 指南评估手卫生步骤、动作顺序、持续时间与重复次数。我负责选择对比基线、设计消融分析，并将系统框架、实验结果与定性案例转化为清晰的可视化图表。">HH-Track evaluates hand hygiene steps, action sequences, durations, and repetition counts against WHO guidelines. I selected comparison baselines, designed ablation analyses, and visualized the system framework, experimental results, and qualitative cases.</p>
+      </li>
+      <li class="exp-item">
+        <div class="exp-top">
+          <span class="exp-title" data-en="A Method for FlowShop Scheduling Problem by Using Hybrid Ant Algorithm" data-zh="基于混合蚁群算法的流水车间调度方法">A Method for FlowShop Scheduling Problem by Using Hybrid Ant Algorithm</span>
+          <span class="exp-period" data-en="Feb 2024&ndash;Nov 2024" data-zh="2024年2月&ndash;2024年11月">Feb 2024&ndash;Nov 2024</span>
+        </div>
+        <div style="margin-top:0.2rem;">
+          <span class="exp-role-tag" data-en="Co-first Author" data-zh="共同第一作者">Co-first Author</span>
+          <span class="pub-status published" data-en="EAI DIONE 2024 · Oral Presentation" data-zh="EAI DIONE 2024 · 口头报告">EAI DIONE 2024 · Oral Presentation</span>
+        </div>
+        <p class="exp-desc" data-en="Developed a hybrid ant colony algorithm for flexible flow shop scheduling to reduce premature convergence and improve exploration. Led problem analysis and modeling, integrating tabu search, elite-ant local search, and genetic optimization." data-zh="开发用于柔性流水车间调度的混合蚁群算法，以减少过早收敛并提升搜索能力。主导问题分析与建模，结合禁忌搜索、精英蚂蚁局部搜索和遗传优化。">Developed a hybrid ant colony algorithm for flexible flow shop scheduling to reduce premature convergence and improve exploration. Led problem analysis and modeling, integrating tabu search, elite-ant local search, and genetic optimization.</p>
       </li>
     </ul>
   </div>
@@ -921,7 +951,7 @@ html[lang="zh"] .bio p {
 </main>
 
 <footer class="page-footer">
-  <span data-en="&copy; 2026 Catherine Lyu. Last updated: November 2026." data-zh="&copy; 2026 Catherine Lyu（吕维懿）。最后更新：2026年11月。">&copy; 2026 Catherine Lyu. Last updated: November 2026.</span>
+  <span data-en="&copy; 2026 Catherine Lyu. Last updated: December 2026." data-zh="&copy; 2026 Catherine Lyu（吕维懿）。最后更新：2026年12月。">&copy; 2026 Catherine Lyu. Last updated: December 2026.</span>
   <span>Built for <a href="https://pages.github.com/" target="_blank">GitHub Pages</a></span>
 </footer>
 
